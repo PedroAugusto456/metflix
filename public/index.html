@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Metflix</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section id="loginScreen" class="screen active">
+      <div class="brand">
+        <div class="logo">M</div>
+        <h1>Metflix</h1>
+        <p>Assista junto, converse e fique sincronizado.</p>
+      </div>
+
+      <form id="joinForm" class="card">
+        <label>
+          Seu nome
+          <input id="nameInput" type="text" maxlength="24" placeholder="Ex: Pedro" required />
+        </label>
+
+        <label>
+          Código da sala
+          <div class="inline-field">
+            <input id="roomInput" type="text" maxlength="10" placeholder="Ex: FILME7" required />
+            <button id="randomRoomBtn" type="button" class="secondary">Gerar</button>
+          </div>
+        </label>
+
+        <button type="submit" class="primary full">Entrar na sala</button>
+        <small>Use o mesmo código no outro celular.</small>
+      </form>
+    </section>
+
+    <section id="roomScreen" class="screen room-layout">
+      <header class="topbar">
+        <div>
+          <strong id="roomLabel">Sala</strong>
+          <span id="statusLabel">Conectando...</span>
+        </div>
+        <button id="copyRoomBtn" class="secondary small">Copiar código</button>
+      </header>
+
+      <section class="player-card fixed-player">
+        <div id="playerWrap" class="player-wrap">
+          <div id="emptyPlayer" class="empty-player">
+            <span>🎬</span>
+            <p>Cole um link do YouTube ou MP4 direto.</p>
+          </div>
+          <div id="youtubePlayer"></div>
+          <video id="htmlVideo" controls playsinline></video>
+        </div>
+
+        <form id="videoForm" class="video-form">
+          <input id="videoUrlInput" type="url" placeholder="Cole o link do YouTube ou .mp4" />
+          <button type="submit" class="primary">Carregar</button>
+        </form>
+
+        <div class="control-grid">
+          <button id="playBtn" class="primary" type="button">Play</button>
+          <button id="pauseBtn" class="secondary" type="button">Pausar</button>
+          <button id="syncBtn" class="secondary" type="button">Me sincronizar</button>
+        </div>
+      </section>
+
+      <section class="chat-card card">
+        <div class="chat-header">
+          <div>
+            <div class="section-title">Chat</div>
+            <small>Suas mensagens ficam à direita.</small>
+          </div>
+        </div>
+
+        <div id="messages" class="messages"></div>
+
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" autocomplete="off" placeholder="Mensagem..." />
+          <button class="primary" type="submit">Enviar</button>
+        </form>
+      </section>
+    </section>
+  </main>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

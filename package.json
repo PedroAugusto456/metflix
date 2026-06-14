@@ -1,0 +1,14 @@
+{
+  "name": "metflix",
+  "version": "1.0.0",
+  "description": "Metflix: app web simples para assistir YouTube ou MP4 sincronizado com chat em tempo real.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.3",
+    "socket.io": "^4.7.5"
+  }
+}
